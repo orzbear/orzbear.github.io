@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, Cho-Han-main ]
   workflow_dispatch:
 
 permissions:
@@ -39,9 +39,9 @@ jobs:
         with:
           path: dist
 
-  # Production deploy job (only runs on main branch)
+  # Production deploy job for the configured production branches
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/Cho-Han-main')
     needs: build
     runs-on: ubuntu-latest
     environment:

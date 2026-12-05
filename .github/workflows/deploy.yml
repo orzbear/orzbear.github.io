@@ -39,9 +39,9 @@ jobs:
         with:
           path: dist
 
-  # Production deploy job for the configured production branches
+  # Production deploy job; the github-pages environment only permits main
   deploy:
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/Cho-Han-main')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

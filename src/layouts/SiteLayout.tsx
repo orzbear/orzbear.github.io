@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Outlet, NavLink } from "react-router-dom"
 import { useApp } from "@/contexts/AppContext"
+import Seo from "@/components/Seo"
 
 const navLinks = [
   { label: "Projects", to: "/projects" },
@@ -16,6 +17,7 @@ export default function SiteLayout() {
 
   return (
     <div className="min-h-screen w-full bg-vellum text-ink-black font-degular">
+      <Seo />
 
       {/* ── Top-right controls — desktop only ── */}
       <div className="hidden lg:flex fixed top-0 right-0 items-center gap-3 px-6 py-5 z-50" style={{ fontSize: "13px" }}>

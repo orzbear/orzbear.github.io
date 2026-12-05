@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, Cho-Han-main ]
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
         with:
           path: dist
 
-  # Production deploy job (only runs on main branch)
+  # Production deploy job; the github-pages environment only permits main
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build

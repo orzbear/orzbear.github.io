@@ -6,8 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build:ci": "vite build && node scripts/generate-seo.mjs",
-    "build:win": "vite build && node scripts/generate-seo.mjs",
+    "build:ci": "vite build && node scripts/generate-seo.mjs && node scripts/verify-pages.mjs",
+    "build:win": "vite build && node scripts/generate-seo.mjs && node scripts/verify-pages.mjs",
     "build": "npm run build:ci",
     "lint": "eslint .",
     "preview": "vite preview"

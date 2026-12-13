@@ -10,6 +10,8 @@ const required = [
   "index.html",
   "about/index.html",
   "research/index.html",
+  "datasets/index.html",
+  "software/index.html",
   "projects/index.html",
   "writing/index.html",
   "robots.txt",

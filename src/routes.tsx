@@ -7,6 +7,8 @@ import ProjectDetail from "./pages/ProjectDetail"
 import Research from "./pages/Research"
 import Writing from "./pages/Writing"
 import WritingDetail from "./pages/WritingDetail"
+import Datasets from "./pages/Datasets"
+import { Navigate } from "react-router-dom"
 
 export const routes: RouteObject[] = [
   {
@@ -15,9 +17,12 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <Home /> },
       { path: "about", element: <About /> },
-      { path: "projects", element: <Projects /> },
-      { path: "projects/:slug", element: <ProjectDetail /> },
       { path: "research", element: <Research /> },
+      { path: "datasets", element: <Datasets /> },
+      { path: "software", element: <Projects /> },
+      { path: "software/:slug", element: <ProjectDetail /> },
+      { path: "projects", element: <Navigate to="/software" replace /> },
+      { path: "projects/:slug", element: <ProjectDetail /> },
       { path: "writing", element: <Writing /> },
       { path: "writings/:id", element: <WritingDetail /> },
     ]

@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { useApp } from "@/contexts/AppContext";
 import ScrollReveal from "@/components/ScrollReveal";
+import FlipTile from "@/components/FlipTile";
 import ProjectPreview from "@/components/ProjectPreview";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,13 +25,13 @@ type Project = {
 // ── i18n strings ────────────────────────────────────────────────────────────
 const t = {
   en: {
-    role:       "Software Engineer; Policy Analyst",
-    objective:  "I engineer robust, full-stack digital applications with a deep specialization in applied artificial intelligence. I leverage this technical foundation to analyze global systems as a policy analyst.",
-    bio1:       "I am a software engineer focused on architecting scalable digital infrastructure, specializing in full-stack development (React, Node.js, Python, TypeScript, AWS) and the integration of AI systems like RAG pipelines and agentic workflows. ",
-    bio2:       (<>Bridging this technical expertise with political research, I also explores and analyze Asian security, geopolitics, and technology policy, with my work published in the <i>East Asia Forum</i>, <i>Democracy & Society</i>, <i>International Policy Digest</i>, and <i>Up Media</i>.</>),
+    role:       "Computational Social Scientist",
+    objective:  "I study political communication, parliamentary politics, and Asia-Pacific affairs through computational social science.",
+    bio1:       "My research examines how political actors frame public problems, how institutions shape conflict, and how partisan polarization develops across policy domains. I work across Australia, Taiwan, China, and the wider Indo-Pacific.",
+    bio2:       (<>I use text analysis, information theory, data, and AI-assisted annotation to build evidence for political-science research. My engineering background helps me develop transparent tools and datasets that make this work reproducible.</>),
     email:      "Email me",
-    resume:     "Featured Experience",
-    work:       "Selected Projects",
+    resume:     "Selected Research & Publications",
+    work:       "Selected Software",
     exp: [
       {
         period: "Apr 2026–Present",
@@ -108,6 +110,78 @@ const t = {
   },
 };
 
+const homepageProfile = [
+  {
+    period: "2026–Present",
+    title: "Non-Resident Fellow",
+    company: "Dialogue China",
+    link: "https://www.dialoguechina.com/en/home-2/",
+    desc: "Researching Indo-Pacific security, Taiwan–China relations, defense technology, and the political consequences of emerging technologies.",
+    stack: ["Taiwan–China Relations", "Technology Policy"],
+  },
+  {
+    period: "2026–Present",
+    title: "Software Engineer",
+    company: "Australia Career Forum",
+    link: "https://australiacareerforum.com/",
+    desc: "Building full-stack digital infrastructure while developing technical tools that support research, public communication, and civic applications.",
+    stack: ["React", "TypeScript", "AWS"],
+  },
+  {
+    period: "2023–2025",
+    title: "M.C.S., Computer Science",
+    company: "University of Sydney",
+    link: "",
+    desc: "Studied computational methods and AI systems, with a capstone on semantic understanding of code structure for context-aware coding agents.",
+    stack: ["Computational Methods", "AI Systems"],
+  },
+  {
+    period: "2019–2021",
+    title: "M.A., Political Science",
+    company: "Georgetown University",
+    link: "",
+    desc: "Training in political theory, comparative politics, and policy analysis supporting current research on political communication and the Asia-Pacific.",
+    stack: ["Political Science", "Comparative Politics"],
+  },
+  {
+    period: "Jun 2019–Jul 2019",
+    title: "ICPSR Summer Program in Quantitative Methods of Social Research",
+    company: "University of Michigan, Ann Arbor, U.S.A.",
+    link: "",
+    desc: "Intensive training in quantitative methods for social-science research.",
+    stack: ["Quantitative Methods", "Social Research"],
+  },
+];
+
+const selectedPublications = [
+  {
+    period: "2026",
+    title: "Weaponizing the Agenda? Policy Domains, Partisan Hostility, and Affective Polarisation in the Australian Parliament (2010–2025)",
+    company: "AuPSA 2026",
+    link: "/research",
+    desc: "A computational study of how partisan hostility varies across policy domains and between government and opposition representatives in the Australian Parliament.",
+    stack: ["Political Communication", "Parliamentary Politics"],
+  },
+  {
+    period: "2026",
+    title: "Taiwan’s Local Elections and the Changing Balance of Power",
+    company: "The Diplomat",
+    link: "https://thediplomat.com/2026/12/taiwans-local-elections-and-the-changing-balance-of-power/",
+    desc: "An analysis of how local electoral competition reshapes party power, central–local relations, and cross-Strait political influence ahead of 2028.",
+    stack: ["Taiwan", "U.S.–China Relations"],
+  },
+  {
+    period: "2026",
+    title: "China’s Ethnic-Unity Law Tests Taiwan’s Intelligence Strategy towards Chinese",
+    company: "Taiwan Insight",
+    link: "https://taiwaninsight.org/2026/09/30/chinas-ethnic-unity-law-tests-taiwans-intelligence-strategy-towards-chinese/",
+    desc: "An examination of how China’s ethnic-unity law complicates Taiwan’s intelligence recruitment, asylum policy, and protection of informants.",
+    stack: ["Cross-Strait Relations", "Security Policy"],
+  },
+];
+
+const showSelectedSoftware = false;
+
 export default function Home() {
   const { lang } = useApp();
   const tx = t[lang];
@@ -122,7 +196,7 @@ export default function Home() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.1 });
       tl.fromTo(
-        "[data-hero-img]",
+        "[data-hero-tile]",
         { opacity: 0, y: 28 },
         { opacity: 1, y: 0, duration: 0.9, stagger: 0.2, ease: "power3.out" },
       ).fromTo(
@@ -159,28 +233,41 @@ export default function Home() {
       <section className="flex flex-col lg:flex-row items-start gap-10 lg:gap-12">
 
         {/* Left: Image Collage — taller, bigger */}
-        <div className="relative w-full lg:w-[44%] flex-shrink-0 lg:-ml-6" style={{ height: "480px" }}>
-          <img
-            data-hero-img
-            src="/images/bear-logo.png"
-            alt=""
-            className="absolute object-contain bg-vellum"
-            style={{
-              top: 0, left: 0,
-              width: "76%", height: "84%",
-              borderRadius: "3px",
-            }}
+        <div className="hero-wall relative w-full lg:w-[44%] flex-shrink-0 lg:-ml-6" data-hero-tile>
+          <FlipTile
+            front="/images/GU-logo.png"
+            back="/images/GU-pic.JPG"
+            frontAlt="Georgetown University seal and wordmark"
+            backAlt="Cho-Han Hsiung in graduation robes at Georgetown University"
+            frontContain
+            className="hero-tile hero-tile--georgetown"
+            label="Georgetown University"
           />
-          <img
-            data-hero-img
-            src="/images/profile.jpg"
-            alt="Cho-Han Hsiung"
-            className="absolute object-cover"
-            style={{
-              bottom: 0, right: 0,
-              width: "42%", height: "42%",
-              borderRadius: "3px",
-            }}
+          <FlipTile
+            front="/images/conference-1.JPG"
+            back="/images/conference-2.jpg"
+            frontAlt="Cho-Han Hsiung at a conference"
+            backAlt="Cho-Han Hsiung presenting at a conference"
+            className="hero-tile hero-tile--conference"
+            label="Conference research"
+          />
+          <FlipTile
+            front="/images/Usyd-logo.png"
+            back="/images/usyd-pic.jpg"
+            frontAlt="University of Sydney logo"
+            backAlt="Cho-Han Hsiung at the University of Sydney"
+            frontContain
+            className="hero-tile hero-tile--sydney"
+            label="University of Sydney"
+          />
+          <FlipTile
+            front="/images/profile.jpg"
+            back="/images/bear-logo.png"
+            frontAlt="Portrait of Cho-Han Hsiung"
+            backAlt="Cho-Han Hsiung bear logo"
+            backContain
+            className="hero-tile hero-tile--profile"
+            label="Personal profile"
           />
         </div>
 
@@ -266,7 +353,7 @@ export default function Home() {
         <ScrollReveal
           baseOpacity={0}
           enableBlur={false}
-          baseRotation={2}
+          baseRotation={0}
           containerClassName="font-blanco text-charcoal font-normal"
           style={{ fontSize: "28px", lineHeight: 1.4, marginBottom: "48px" }}
         >
@@ -274,7 +361,7 @@ export default function Home() {
         </ScrollReveal>
 
         <div>
-          {tx.exp.map((e) => (
+          {selectedPublications.map((e) => (
             <div
               key={e.title}
               className="flex gap-6 border-b border-ash"
@@ -300,8 +387,8 @@ export default function Home() {
                         className="font-degular text-graphite"
                         style={{ fontSize: "15px", fontWeight: 400 }}
                       >
-                        at{" "}
-                        {e.link ? (
+                        ·{" "}
+                        {e.link?.startsWith("http") ? (
                           <a
                             href={e.link}
                             target="_blank"
@@ -311,6 +398,14 @@ export default function Home() {
                           >
                             {e.company.split(" · ")[0]}
                           </a>
+                        ) : e.link ? (
+                          <Link
+                            to={e.link}
+                            className="text-charcoal no-underline border-b border-charcoal pb-px transition-opacity duration-150 hover:opacity-60"
+                            style={{ fontWeight: 500 }}
+                          >
+                            {e.company.split(" Â· ")[0]}
+                          </Link>
                         ) : (
                           <span className="text-charcoal" style={{ fontWeight: 500 }}>
                             {e.company.split(" · ")[0]}
@@ -334,8 +429,8 @@ export default function Home() {
                 <ScrollReveal
                   as="p"
                   baseOpacity={0}
-                  enableBlur={true}
-                  baseRotation={1}
+                  enableBlur={false}
+                  baseRotation={0}
                   blurStrength={3}
                   containerClassName="text-graphite"
                   style={{ fontSize: "16px", lineHeight: 1.5, marginTop: "10px" }}
@@ -350,7 +445,7 @@ export default function Home() {
                       className="text-stone"
                       style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.06em" }}
                     >
-                      Tech Stack
+                      Topics & Methods
                     </span>
                     <div className="flex flex-wrap gap-2" style={{ marginTop: "6px" }}>
                       {e.stack.map((s) => (
@@ -378,6 +473,7 @@ export default function Home() {
       </section>
 
       {/* ── Selected Work ── */}
+      {showSelectedSoftware && (
       <section style={{ marginTop: "128px" }}>
         <ScrollReveal
           baseOpacity={0}
@@ -497,6 +593,29 @@ export default function Home() {
             </div>
           </article>
         ))}
+      </section>
+      )}
+
+      <section style={{ marginTop: "128px" }}>
+        <h2 className="font-blanco text-charcoal font-normal" style={{ fontSize: "28px", lineHeight: 1.4, marginBottom: "40px" }}>
+          About me
+        </h2>
+        <div>
+          {homepageProfile.map((item) => (
+            <article key={item.title} className="flex gap-6 border-b border-ash" style={{ padding: "24px 0" }}>
+              <span className="text-stone shrink-0" style={{ fontSize: "14px", width: "120px", paddingTop: "4px" }}>
+                {item.period}
+              </span>
+              <div>
+                <h3 className="font-blanco text-charcoal font-normal" style={{ fontSize: "22px", lineHeight: 1.4 }}>
+                  {item.title}
+                  {item.company && <span className="font-degular text-graphite" style={{ fontSize: "15px", fontWeight: 400 }}> at {item.company}</span>}
+                </h3>
+                <p className="text-graphite" style={{ fontSize: "16px", lineHeight: 1.5, marginTop: "8px" }}>{item.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
     </div>
   );

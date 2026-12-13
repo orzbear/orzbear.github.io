@@ -5,8 +5,8 @@ const site = "https://orzbear.github.io"
 
 const pages: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Cho-Han Hsiung | Software Engineer & Policy Analyst",
-    description: "Software engineering, applied AI, research, and technology policy by Cho-Han Hsiung.",
+    title: "Cho-Han Hsiung | Computational Social Scientist",
+    description: "Computational social science research on political communication, Asia-Pacific politics, public policy, and AI methods.",
   },
   "/about": {
     title: "About | Cho-Han Hsiung",
@@ -14,11 +14,15 @@ const pages: Record<string, { title: string; description: string }> = {
   },
   "/research": {
     title: "Research | Cho-Han Hsiung",
-    description: "Research by Cho-Han Hsiung on Asian security, geopolitics, technology policy, and computational social science.",
+    description: "Research by Cho-Han Hsiung on political communication, Asia-Pacific politics, and computational social science methods.",
   },
-  "/projects": {
-    title: "Projects | Cho-Han Hsiung",
-    description: "Selected software, AI, data science, and policy projects by Cho-Han Hsiung.",
+  "/datasets": {
+    title: "Datasets | Cho-Han Hsiung",
+    description: "Datasets and research resources by Cho-Han Hsiung, forthcoming as they are prepared for public release.",
+  },
+  "/software": {
+    title: "Software | Cho-Han Hsiung",
+    description: "Research software, computational policy applications, and AI systems by Cho-Han Hsiung.",
   },
   "/writing": {
     title: "Writing | Cho-Han Hsiung",
@@ -40,12 +44,15 @@ export default function Seo() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const page = pages[pathname] ?? (pathname.startsWith("/projects/")
-      ? { title: "Project | Cho-Han Hsiung", description: "A selected project by Cho-Han Hsiung." }
+    const page = pages[pathname] ?? (pathname.startsWith("/software/") || pathname.startsWith("/projects/")
+      ? { title: "Software | Cho-Han Hsiung", description: "Research software and computational applications by Cho-Han Hsiung." }
       : pathname.startsWith("/writings/")
         ? { title: "Writing | Cho-Han Hsiung", description: "Policy and technology writing by Cho-Han Hsiung." }
         : pages["/"])
-    const canonical = `${site}${pathname === "/" ? "/" : pathname.replace(/\/$/, "")}`
+    const normalizedPath = pathname.startsWith("/projects")
+      ? pathname.replace(/^\/projects/, "/software")
+      : pathname
+    const canonical = `${site}${normalizedPath === "/" ? "/" : normalizedPath.replace(/\/$/, "")}`
     document.title = page.title
     setMeta("name", "description", page.description)
     setMeta("property", "og:title", page.title)

@@ -1,15 +1,25 @@
-import { useState } from "react"
-import { Outlet, NavLink } from "react-router-dom"
+import { useEffect, useState } from "react"
+import { Outlet, NavLink, useLocation } from "react-router-dom"
 import { useApp } from "@/contexts/AppContext"
 import Seo from "@/components/Seo"
 
 const navLinks = [
-  { label: "Projects", to: "/projects" },
   { label: "Research", to: "/research" },
   { label: "Writing",  to: "/writing" },
-  { label: "Journal",  to: "#" },
+  { label: "Software", to: "/software" },
+  { label: "Datasets", to: "/datasets" },
   { label: "About",    to: "/about" },
 ]
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return null
+}
 
 export default function SiteLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -17,6 +27,7 @@ export default function SiteLayout() {
 
   return (
     <div className="min-h-screen w-full bg-vellum text-ink-black font-degular">
+      <ScrollToTop />
       <Seo />
 
       {/* ── Top-right controls — desktop only ── */}

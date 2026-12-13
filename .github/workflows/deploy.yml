@@ -3,6 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # The repository still has a legacy Jekyll Pages workflow on main. Rebuild
+  # after it completes so its source-tree artifact cannot remain live while
+  # Pages is being switched to the Vite artifact workflow.
+  workflow_run:
+    workflows: [Deploy Jekyll with GitHub Pages dependencies preinstalled]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +27,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Use Node.js
         uses: actions/setup-node@v4

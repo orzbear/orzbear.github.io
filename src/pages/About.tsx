@@ -53,19 +53,20 @@ export default function About() {
             className="text-graphite mt-6"
             style={{ fontSize: "18px", lineHeight: 1.5, marginBottom: "27px" }}
           >
-            I'm Cho-Han Hsiung — a software engineer with a background bridging
-            computer science, AI, and political science. I enjoy creating
-            intelligent systems and data-driven products that connect technology
-            with real human needs.
+            I'm Cho-Han Hsiung — a computational social scientist with a background bridging
+            computer science, AI, and political science. I study political
+            communication, Asia-Pacific politics, and the technologies that
+            shape public life.
           </p>
 
           <p
             className="text-graphite"
             style={{ fontSize: "18px", lineHeight: 1.5, marginBottom: "27px" }}
           >
-            My work spans full-stack engineering, applied machine learning, and
-            computational social science research. I'm drawn to problems where
-            technical rigour meets public relevance.
+            My work combines social-science questions with text analysis,
+            information-theoretic methods, data visualization, and software. I
+            use my engineering foundation to build practical tools for
+            public-interest research.
           </p>
         </div>
       </section>
@@ -76,7 +77,7 @@ export default function About() {
           className="font-blanco text-charcoal font-normal"
           style={{ fontSize: "28px", lineHeight: 1.4, marginBottom: "40px" }}
         >
-          Experience
+          Research-relevant experience
         </h2>
         <div>
           {experience.map((e) => (

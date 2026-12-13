@@ -1,5 +1,19 @@
 [
   {
+    "slug": "politext-annotate",
+    "title": "Political Text Annotator",
+    "summary": "A self-hosted, corpus-neutral workspace for social-science text research: import prepared text, define versioned annotation tasks, evaluate AI-assisted coding against independent labels, and export reproducible research packages.",
+    "stack": ["Python", "PostgreSQL", "Docker", "OpenAI", "Gemini"],
+    "year": 2026,
+    "type": "Computational Social Science",
+    "featured": true,
+    "featuredRank": 1,
+    "image": "/images/parliamentary-corpus-annotation-workflow.png",
+    "links": {
+      "github": "https://github.com/orzbear/politext-annotate"
+    }
+  },
+  {
     "slug": "campmate",
     "title": "CampMate",
     "summary": "A full-stack camping and outdoor trip planner featuring intelligent packing checklist generation based on real-time weather forecasts, interactive campsite exploration with Leaflet maps, and secure JWT-based authentication. Built with a monorepo architecture and automated AWS ECS Fargate deployment.",

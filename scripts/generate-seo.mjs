@@ -22,24 +22,29 @@ const escapeHtml = value => String(value)
 const baseRoutes = [
   {
     path: "/",
-    title: "Cho-Han Hsiung | Software Engineer & Policy Analyst",
-    description: "Software engineering, applied AI, research, and technology policy by Cho-Han Hsiung.",
-    lastmod: "2026-12-05",
+    title: "Cho-Han Hsiung | Computational Social Scientist",
+    description: "Computational social science research on political communication, Asia-Pacific politics, public policy, and AI methods.",
+    lastmod: "2026-12-06",
   },
   {
     path: "/about",
     title: "About | Cho-Han Hsiung",
-    description: "About Cho-Han Hsiung, a software engineer and policy analyst working across applied AI, Asian security, and technology policy.",
+    description: "About Cho-Han Hsiung, a computational social scientist working across political communication, Asia-Pacific politics, and computational methods.",
   },
   {
     path: "/research",
     title: "Research | Cho-Han Hsiung",
-    description: "Research by Cho-Han Hsiung on Asian security, geopolitics, technology policy, and computational social science.",
+    description: "Research by Cho-Han Hsiung on political communication, Asia-Pacific politics, and computational social science methods.",
   },
   {
-    path: "/projects",
-    title: "Projects | Cho-Han Hsiung",
-    description: "Selected software, AI, data science, and policy projects by Cho-Han Hsiung.",
+    path: "/datasets",
+    title: "Datasets | Cho-Han Hsiung",
+    description: "Datasets and research resources by Cho-Han Hsiung, forthcoming as they are prepared for public release.",
+  },
+  {
+    path: "/software",
+    title: "Software | Cho-Han Hsiung",
+    description: "Research software, computational policy applications, and AI systems by Cho-Han Hsiung.",
   },
   {
     path: "/writing",
@@ -51,13 +56,15 @@ const baseRoutes = [
 const projects = JSON.parse(await readFile(new URL("../src/data/projects.json", import.meta.url), "utf8"));
 const writings = JSON.parse(await readFile(new URL("../src/data/writings.json", import.meta.url), "utf8"));
 const writingFiles = new Set(await readdir(new URL("../content/writings/", import.meta.url)));
+  const featuredSoftwareSlugs = new Set(["politext-annotate", "au-macro-report", "campmate", "semantic-code-architecture"]);
 
 const routes = [
   ...baseRoutes,
   ...projects.map(project => ({
-    path: `/projects/${project.slug}`,
-    title: `${project.title} | Projects | Cho-Han Hsiung`,
+    path: `/software/${project.slug}`,
+    title: `${project.title} | Software | Cho-Han Hsiung`,
     description: project.summary,
+    includeInSitemap: featuredSoftwareSlugs.has(project.slug),
   })),
   ...writings
     .filter(writing => writingFiles.has(`${writing.id}.md`))
@@ -69,8 +76,27 @@ const routes = [
     })),
 ];
 
+const legacyRoutes = [
+  {
+    path: "/projects",
+    canonicalPath: "/software",
+    title: "Software | Cho-Han Hsiung",
+    description: "Research software, computational policy applications, and AI systems by Cho-Han Hsiung.",
+    includeInSitemap: false,
+  },
+  ...projects.map(project => ({
+    path: `/projects/${project.slug}`,
+    canonicalPath: `/software/${project.slug}`,
+    title: `${project.title} | Software | Cho-Han Hsiung`,
+    description: project.summary,
+    includeInSitemap: false,
+  })),
+];
+
+routes.push(...legacyRoutes);
+
 const sourceHtml = await readFile(root("index.html"), "utf8");
-const today = "2026-12-05";
+const today = "2026-12-06";
 
 function jsonLd(route) {
   const type = route.path.startsWith("/writings/") ? "Article" : "WebPage";
@@ -79,13 +105,13 @@ function jsonLd(route) {
     "@type": type,
     name: route.title,
     description: route.description,
-    url: `${site}${route.path}`,
+    url: `${site}${route.canonicalPath ?? route.path}`,
     ...(type === "Article" ? { author: { "@type": "Person", name: "Cho-Han Hsiung", url: `${site}/` } } : {}),
   });
 }
 
 function routeHtml(route) {
-  const canonical = `${site}${route.path}`;
+  const canonical = `${site}${route.canonicalPath ?? route.path}`;
   const head = `
     <title>${escapeHtml(route.title)}</title>
     <meta name="description" content="${escapeHtml(route.description)}" />
@@ -112,7 +138,7 @@ for (const route of routes) {
   }
 }
 
-const urls = routes.map(route => `  <url>\n    <loc>${escapeXml(site + route.path)}</loc>\n    <lastmod>${escapeXml(route.lastmod ?? today)}</lastmod>\n  </url>`).join("\n");
+const urls = routes.filter(route => route.includeInSitemap !== false).map(route => `  <url>\n    <loc>${escapeXml(site + (route.canonicalPath ?? route.path))}</loc>\n    <lastmod>${escapeXml(route.lastmod ?? today)}</lastmod>\n  </url>`).join("\n");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 await writeFile(root("sitemap.xml"), sitemap);
 await writeFile(root("robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);

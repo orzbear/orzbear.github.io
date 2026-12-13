@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Outlet, NavLink, useLocation } from "react-router-dom"
-import { useApp } from "@/contexts/AppContext"
+import { useApp } from "@/contexts/useApp"
 import Seo from "@/components/Seo"
 
 const navLinks = [

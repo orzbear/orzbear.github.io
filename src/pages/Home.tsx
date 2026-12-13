@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { useApp } from "@/contexts/AppContext";
+import { useApp } from "@/contexts/useApp";
 import ScrollReveal from "@/components/ScrollReveal";
 import FlipTile from "@/components/FlipTile";
 import ProjectPreview from "@/components/ProjectPreview";
